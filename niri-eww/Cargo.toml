@@ -1,0 +1,20 @@
+[package]
+name = "niri-eww"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "niri-eww"
+path = "src/main.rs"
+
+# gets outputs once
+[[bin]]
+name = "niri-eww-outputs"
+path = "src/outputs.rs"
+
+[dependencies]
+freedesktop-icons = "0.4.0"
+linicon = "2.3.0"
+niri-ipc = "25.11.0"
+serde = "1.0.228"
+serde_json = "1.0.149"

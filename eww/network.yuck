@@ -1,0 +1,48 @@
+(defpoll network :interval "5s"
+  `scripts/network.sh`)
+
+(defpoll vpn :interval "10s"
+  `scripts/vpn.sh`)
+
+(defwidget network-icon []
+  (label :text {
+    network.type == "wifi" ? (
+      network.signal > 80 ? "󰤨" :
+      network.signal > 60 ? "󰤥" :
+      network.signal > 40 ? "󰤢" :
+      network.signal > 20 ? "󰤟" : "󰤯"
+    ) :
+    network.type == "ethernet" ? "󰈀" : "󰤮"
+  }))
+
+(defwidget network [output]
+  (eventbox
+    :onhover "eww -c ${EWW_CONFIG_DIR} open network-popup --id network-popup-${output} --screen ${output} --arg output=${output}"
+    :onhoverlost "eww -c ${EWW_CONFIG_DIR} close network-popup-${output}"
+    :class "network"
+    (box :orientation "h"
+         :spacing 6
+         :space-evenly false
+      (network-icon)
+      (label :class "vpn ${vpn.connected ? "connected" : "disconnected"}"
+             :text {vpn.connected ? "${vpn.city} ${vpn.flag}" : "no vpn"}))))
+
+(defwindow network-popup [output]
+  :monitor {output}
+  :geometry (geometry
+    :x "10px"
+    :y "46px"
+    :anchor "bottom right")
+  :stacking "overlay"
+  (network-popup-content))
+
+(defwidget network-popup-content []
+  (box :class "popup network-popup"
+       :orientation "v"
+    (box :orientation "h"
+      (network-icon)
+      (label :text {network.ssid != "" ? network.ssid : network.iface}))
+    (label :text "IP: ${network.ip}")
+    (label :text "Signal: ${network.signal}%")
+    (label :text "Interface: ${network.iface}")
+    (label :text "Type: ${network.type}")))

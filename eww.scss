@@ -1,0 +1,89 @@
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: bold;
+}
+
+$selected: #7aa2f7;
+
+$background: #1e2232;
+$surface: #1a1b26;
+$foreground: #a9b1d6;
+$gray: #565f89;
+$green: #73daca;
+$blue: #7aa2f7;
+$magenta: #bb9af7;
+$cyan: #7dcfff;
+$yellow: #e0af68;
+$red: #f7768e;
+
+.bary {
+    background-color: $background;
+    border: 3px solid $surface;
+    border-radius: 12px;
+    min-height: 35px;
+    padding: 0 8px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.logo {
+    margin-right: 5px;
+}
+
+.taskbar {
+    background-color: $surface;
+    border-radius: 10px;
+    padding: 0px 8px;
+}
+
+.workspace-group {
+    &.active {
+        box-shadow: 0 3px 0 $selected;
+    }
+}
+
+.taskbar-btn {
+    background: $surface;
+    border-radius: 8px;
+    border: 2px solid $surface;
+
+    &.focused {
+        border: 2px solid $selected;
+    }
+}
+
+.module-group {
+    background-color: $surface;
+    border-radius: 8px;
+    padding: 0px 14px;
+}
+
+.popup {
+    background-color: $surface;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.clock,
+.date {
+    font-weight: 900;
+}
+
+.date {
+    margin-left: 10px;
+}
+
+.network {
+    color: $cyan;
+}
+
+.vpn {
+    &.connected {
+        color: $green;
+    }
+    &.disconnected {
+        color: $red;
+    }
+}
