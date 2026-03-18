@@ -26,9 +26,14 @@
         :orientation "h"
         :space-evenly false
         :hexpand true
-    (image :class "logo" :path "niri.svg" :image-width 24 :image-height 24)
+    (image :class "logo" :path "niri.svg" :image-width 28 :image-height 28)
     (taskbar :output {output})
     (box :hexpand true)
+    (systray
+        :class "tray"
+        :spacing 4
+        :icon-size 18
+    )
     (box :class "module-group"
         (network :output {output}))
     (box :class "clock"

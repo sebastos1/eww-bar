@@ -7,11 +7,12 @@
     :onclick "niri msg action focus-window --id ${w.id}"
     (box :orientation "h" :spacing 5 :space-evenly false
         (image :path {w.icon} :image-width 24 :image-height 24)
-        (label :text {w.title} :limit-width 10))))
+        (label :text {w.title} :limit-width 6)
+    )))
 
 (defwidget workspace-group [ws]
     (box :orientation "h"
-        :spacing 5
+        :spacing 20
         :space-evenly false
         :class "workspace-group ${ws.active ? "active" : ""}"
     (label :class "workspace-idx" :text {ws.name ?: ws.idx})

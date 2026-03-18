@@ -6,8 +6,8 @@
 
 $selected: #7aa2f7;
 
-$background: #1e2232;
-$surface: #1a1b26;
+$background: #101010;
+$surface: #222222;
 $foreground: #a9b1d6;
 $gray: #565f89;
 $green: #73daca;
@@ -20,25 +20,25 @@ $red: #f7768e;
 .bary {
     background-color: $background;
     border: 3px solid $surface;
-    border-radius: 12px;
+    border-radius: 14px;
     min-height: 35px;
     padding: 0 8px;
-    margin-left: 5px;
-    margin-right: 5px;
-    margin-bottom: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
 }
 
 .logo {
-    margin-right: 5px;
+    margin-right: 7px;
 }
 
-.taskbar {
-    background-color: $surface;
-    border-radius: 10px;
-    padding: 0px 8px;
-}
+/* .taskbar {
+} */
 
 .workspace-group {
+    border-radius: 10px;
+    padding: 0px 8px;
+    background-color: $surface;
     &.active {
         box-shadow: 0 3px 0 $selected;
     }
@@ -49,9 +49,9 @@ $red: #f7768e;
     border-radius: 8px;
     border: 2px solid $surface;
 
-    &.focused {
+    /* &.focused {
         border: 2px solid $selected;
-    }
+    } */
 }
 
 .module-group {
@@ -86,4 +86,12 @@ $red: #f7768e;
     &.disconnected {
         color: $red;
     }
+}
+
+.tray {
+    border-radius: 10px;
+    padding: 4px 6px;
+    margin: 4px;
+    margin-right: 8px;
+    background-color: $surface;
 }
